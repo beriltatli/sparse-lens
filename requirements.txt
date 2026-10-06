@@ -1,0 +1,9 @@
+# Exact pins. torch is the CPU/MPS wheel locally; CI installs the CPU wheel of the same version.
+torch==2.10.0
+transformers==4.57.1
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface_hub==0.36.2
+numpy==2.3.3
+pyyaml==6.0.3
+pytest==8.4.2

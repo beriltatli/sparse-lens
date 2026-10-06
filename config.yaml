@@ -1,0 +1,34 @@
+seed: 0
+
+model:
+  name: EleutherAI/pythia-70m-deduped
+  revision: e93a9faa9c77e5d09219f6c868bfc7a1bd65593c
+  dtype: float32
+  # Residual stream after block `layer` (0-indexed, 6 blocks): the output of gpt_neox.layers[layer].
+  layer: 3
+  d_model: 512
+
+synthetic:
+  d: 64
+  n_true: 256            # 4x more ground-truth features than dimensions: superposition
+  # Per-feature firing probability is log-uniform on [p_min, p_max]; expected L0 ~= 4.3.
+  p_min: 0.005
+  p_max: 0.04
+  noise_std: 0.01        # isotropic Gaussian added per dimension
+  dict_size: 512         # 2x n_true: the SAE is not told the true count
+  batch_size: 4096
+  steps: 6000
+  lr: 1.0e-3
+  topk_k: 8
+  # 3e-2 gave median L0 74 against a true L0 of 4.5 on the first run; swept, all rows reported.
+  l1_coeffs: [3.0e-2, 1.0e-1, 3.0e-1, 1.0]
+  l1_warmup_frac: 0.05
+  # Pre-registered pass criteria, fixed before the first run.
+  mmcs_threshold: 0.9
+  match_threshold: 0.9   # a true feature counts as found if some live latent has cos above this
+  eval_samples: 65536
+
+patch:
+  # max |logit difference| allowed for the identity patch
+  identity_tol: 1.0e-4
+  seq_len: 128
