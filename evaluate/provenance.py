@@ -26,7 +26,9 @@ def env_record(device: str) -> dict[str, Any]:
     cfg_bytes = (ROOT / "config.yaml").read_bytes()
     return {
         "git_commit": _git("rev-parse", "HEAD") or None,
-        "git_dirty": bool(_git("status", "--porcelain")),
+        # Only tracked code counts: results/ is what the run itself writes, and untracked
+        # scratch files do not change what the commit computes.
+        "git_dirty": bool(_git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!results")),
         "config_sha256": hashlib.sha256(cfg_bytes).hexdigest(),
         "python": sys.version.split()[0],
         "torch": torch.__version__,
