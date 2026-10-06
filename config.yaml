@@ -1,20 +1,39 @@
 seed: 0
 
 model:
-  name: EleutherAI/pythia-70m-deduped
-  revision: e93a9faa9c77e5d09219f6c868bfc7a1bd65593c
+  name: openai-community/gpt2
+  revision: 607a30d783dfa663caf39e06633721c8d4cfcd7e
   dtype: float32
-  # Residual stream after block `layer` (0-indexed, 6 blocks): the output of gpt_neox.layers[layer].
-  layer: 3
-  d_model: 512
+  n_layers: 12
+  d_model: 768
+
+data:
+  # Minimal pairs per template family. Each PP/PP2/RC pair yields one attractor sentence and
+  # one matched sentence (see data/templates.py), so those conditions get pairs_per_family
+  # sentences each.
+  pairs_per_family: 400
+  # Fraction of subject nouns whose sentences go to the selection split; the rest are held out
+  # for evaluation. Split by noun lemma so no subject noun appears on both sides.
+  select_frac: 0.5
+  verb_pairs: [[is, are], [was, were], [has, have]]
+  primary_verb_pair: [is, are]
+
+behave:
+  # A condition is excluded from interpretation if is/are accuracy is below this.
+  min_accuracy: 0.6
+  batch_size: 200
+
+patch:
+  # max |logit difference| allowed for the identity patch
+  identity_tol: 1.0e-4
 
 synthetic:
   d: 64
   n_true: 256            # 4x more ground-truth features than dimensions: superposition
-  # Per-feature firing probability is log-uniform on [p_min, p_max]; expected L0 ~= 4.3.
+  # Per-feature firing probability is log-uniform on [p_min, p_max]; expected L0 ~= 4.5.
   p_min: 0.005
   p_max: 0.04
-  noise_std: 0.01        # isotropic Gaussian added per dimension
+  noise_std: 0.01
   dict_size: 512         # 2x n_true: the SAE is not told the true count
   batch_size: 4096
   steps: 6000
@@ -25,10 +44,5 @@ synthetic:
   l1_warmup_frac: 0.05
   # Pre-registered pass criteria, fixed before the first run.
   mmcs_threshold: 0.9
-  match_threshold: 0.9   # a true feature counts as found if some live latent has cos above this
+  match_threshold: 0.9
   eval_samples: 65536
-
-patch:
-  # max |logit difference| allowed for the identity patch
-  identity_tol: 1.0e-4
-  seq_len: 128

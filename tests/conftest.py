@@ -15,21 +15,32 @@ def cfg():
 
 
 @pytest.fixture(scope="session")
-def lm(cfg):
-    from patch.harness import load_model
+def tok(cfg):
+    from transformers import AutoTokenizer
 
-    torch.manual_seed(cfg["seed"])
-    return load_model(cfg["model"])
+    return AutoTokenizer.from_pretrained(cfg["model"]["name"], revision=cfg["model"]["revision"])
 
 
 @pytest.fixture(scope="session")
-def tokens(cfg, lm):
-    _, tok = lm
-    text = (
-        "The court cited Smith v. Jones, 512 U.S. 218 (1994), in its opinion. "
-        "def f(x):\n    return x ** 2 + 1\n"
-        "ATGCGTACGTTAGC is a short DNA fragment. Paris is the capital of France, and the "
-        "third item in the list is apples. "
-    ) * 8
-    ids = tok(text, return_tensors="pt").input_ids[:, : cfg["patch"]["seq_len"]]
-    return torch.cat([ids, ids.roll(7, dims=1)])
+def pairs(cfg, tok):
+    from data.templates import generate_pairs
+
+    return generate_pairs(tok, cfg["data"]["pairs_per_family"], cfg["data"]["select_frac"], cfg["seed"])[0]
+
+
+@pytest.fixture(scope="session")
+def tiny_lm():
+    # Same module structure and hook sites as GPT-2 small, random weights, a few MB. Harness
+    # mechanics are tested here so they run on the 8 GB laptop without the 548 MB checkpoint.
+    from transformers import GPT2Config, GPT2LMHeadModel
+
+    torch.manual_seed(0)
+    model = GPT2LMHeadModel(GPT2Config(n_layer=2, n_embd=16, n_head=2, n_positions=32))
+    return model.eval().requires_grad_(False)
+
+
+@pytest.fixture(scope="session")
+def lm(cfg):
+    from patch.harness import load_model
+
+    return load_model(cfg["model"])[0]

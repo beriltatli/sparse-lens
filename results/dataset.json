@@ -1,0 +1,151 @@
+{
+  "env": {
+    "git_commit": "6be639c03467f0514706465f7bf5f878ff6f68a3",
+    "git_dirty": true,
+    "config_sha256": "8aa054d3628c53ec53fa20415bd85488d438a7fcf338adb6e61310d428e4d5d3",
+    "python": "3.12.6",
+    "torch": "2.10.0",
+    "transformers": "4.57.1",
+    "machine": "Darwin arm64 arm",
+    "device": "cpu",
+    "utc": "2026-10-06T17:12:31+00:00"
+  },
+  "conditions": {
+    "simple": {
+      "n_sentences": 800,
+      "n_plural_subject": 400,
+      "n_select": 420,
+      "n_eval": 380,
+      "token_length": [
+        4
+      ],
+      "subject_to_verb_tokens": [
+        0
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The black farmer ___",
+      "subject_jaccard_vs_simple": 1.0
+    },
+    "pp_matched": {
+      "n_sentences": 400,
+      "n_plural_subject": 194,
+      "n_select": 184,
+      "n_eval": 216,
+      "token_length": [
+        7
+      ],
+      "subject_to_verb_tokens": [
+        3
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The main window to the building ___",
+      "subject_jaccard_vs_simple": 1.0
+    },
+    "pp_attractor": {
+      "n_sentences": 400,
+      "n_plural_subject": 206,
+      "n_select": 184,
+      "n_eval": 216,
+      "token_length": [
+        7
+      ],
+      "subject_to_verb_tokens": [
+        3
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The main windows to the building ___",
+      "subject_jaccard_vs_simple": 1.0
+    },
+    "pp2_matched": {
+      "n_sentences": 400,
+      "n_plural_subject": 210,
+      "n_select": 198,
+      "n_eval": 202,
+      "token_length": [
+        10
+      ],
+      "subject_to_verb_tokens": [
+        6
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The second picture in the kitchen in the museum ___",
+      "subject_jaccard_vs_simple": 1.0
+    },
+    "pp2_attractor": {
+      "n_sentences": 400,
+      "n_plural_subject": 190,
+      "n_select": 198,
+      "n_eval": 202,
+      "token_length": [
+        10
+      ],
+      "subject_to_verb_tokens": [
+        6
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The second pictures in the kitchen in the museum ___",
+      "subject_jaccard_vs_simple": 1.0
+    },
+    "rc_matched": {
+      "n_sentences": 400,
+      "n_plural_subject": 184,
+      "n_select": 192,
+      "n_eval": 208,
+      "token_length": [
+        8
+      ],
+      "subject_to_verb_tokens": [
+        4
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The green author that the critic brings ___",
+      "subject_jaccard_vs_simple": 1.0
+    },
+    "rc_attractor": {
+      "n_sentences": 400,
+      "n_plural_subject": 216,
+      "n_select": 192,
+      "n_eval": 208,
+      "token_length": [
+        8
+      ],
+      "subject_to_verb_tokens": [
+        4
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The green authors that the critic brings ___",
+      "subject_jaccard_vs_simple": 1.0
+    },
+    "long": {
+      "n_sentences": 800,
+      "n_plural_subject": 400,
+      "n_select": 370,
+      "n_eval": 430,
+      "token_length": [
+        10
+      ],
+      "subject_to_verb_tokens": [
+        6
+      ],
+      "n_subject_lemmas": 32,
+      "example": "The black letter, certainly and rather presumably, ___",
+      "subject_jaccard_vs_simple": 1.0
+    }
+  },
+  "dropped_words": {
+    "subjects": [],
+    "pp_nouns": [
+      "drawer/drawers"
+    ],
+    "rc_nouns": [],
+    "rc_verbs": [
+      "admire/admires"
+    ],
+    "prepositions": [],
+    "adjectives": [],
+    "pad_adverbs": [],
+    "pad_degree": []
+  },
+  "n_pairs": 2000,
+  "subject_pos": 3
+}
