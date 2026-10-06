@@ -10,3 +10,5 @@ checkpoints/
 *.safetensors
 .DS_Store
 .env
+# regenerated deterministically by python -m scripts.build_data
+data/generated/
