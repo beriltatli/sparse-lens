@@ -46,3 +46,16 @@ synthetic:
   mmcs_threshold: 0.9
   match_threshold: 0.9
   eval_samples: 65536
+
+baselines:
+  probe_l2: 1.0e-3
+  probe_steps: 200
+  n_random: 10
+  batch_size: 200
+  general_text:
+    dataset: Salesforce/wikitext
+    revision: b08601e04326c79dfdd32d625aee71d232d685c3
+    file: wikitext-2-raw-v1/test-00000-of-00001.parquet
+    n_seq: 64
+    seq_len: 128
+    batch_size: 16
