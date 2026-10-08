@@ -43,17 +43,23 @@ def main() -> None:
     g = b["general_text"]
     gen = text_tokens(tok, load_general_text(g), g["n_seq"], g["seq_len"])
     clean_ce = mean_ce(model, gen, g["batch_size"], device)
-    # Position 0 (<|endoftext|>) is GPT-2's attention sink, with a norm hundreds of times the
-    # others; it is excluded from PC1, from the general-text means, and from the ablation itself.
-    gen_acts = {s: a[:, 1:].reshape(-1, a.shape[-1]).float().cpu()
-                for s, a in capture(model, gen.to(device), sites).items()}
+
+    def gen_acts_at(site: int) -> torch.Tensor:
+        # One site at a time: all 13 at once is ~330 MB of activations on top of the model, which
+        # pushed the 8 GB laptop into swap. Position 0 (<|endoftext|>) is GPT-2's attention sink,
+        # with a norm hundreds of times the others; it is excluded from PC1, from the
+        # general-text means, and from the ablation itself.
+        a = capture(model, gen.to(device), [site])[site]
+        return a[:, 1:].reshape(-1, a.shape[-1]).float().cpu()
+
     rand = random_directions(b["n_random"], a_sel.shape[-1], cfg["seed"] + 7)
     print(f"select sentences {len(y_sel)}, eval sentences {len(y_ev)}, general-text tokens "
           f"{gen[:, 1:].numel()}, clean CE {clean_ce:.4f} nats")
 
     out: dict = {}
     for site in sites:
-        centered = gen_acts[site] - gen_acts[site].mean(0)
+        site_gen = gen_acts_at(site)
+        centered = site_gen - site_gen.mean(0)
         pc1 = torch.linalg.eigh(centered.T @ centered / len(centered)).eigenvectors[:, -1]
         for pi, position in enumerate(POSITIONS):
             x, x_ev = a_sel[:, site, pi], a_ev[:, site, pi]
@@ -67,7 +73,7 @@ def main() -> None:
             # mean: mean ablation means "replace with this distribution's typical value".
             d_ce = {}
             for n, u in us.items():
-                mu_gen = (gen_acts[site] @ u).mean().item()
+                mu_gen = (site_gen @ u).mean().item()
                 d_ce[n] = mean_ce(model, gen, g["batch_size"], device, site, set_projection(u, mu_gen, slice(1, None))) - clean_ce
             out.setdefault(site, {})[position] = {
                 "dom_norm": dom.norm().item(),
@@ -78,6 +84,9 @@ def main() -> None:
                 "general_ce_increase": d_ce,
                 "clean_ce": clean_ce,
             }
+        del site_gen, centered
+        if device == "mps":
+            torch.mps.empty_cache()
 
     def rand_stat(row: dict, cond: str, key: str) -> tuple[float, float]:
         vals = torch.tensor([row["effects"][cond][f"rand{i}"][key] for i in range(b["n_random"])])

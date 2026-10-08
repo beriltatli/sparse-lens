@@ -1,14 +1,14 @@
 {
   "env": {
-    "git_commit": "6be639c03467f0514706465f7bf5f878ff6f68a3",
-    "git_dirty": true,
-    "config_sha256": "8aa054d3628c53ec53fa20415bd85488d438a7fcf338adb6e61310d428e4d5d3",
+    "git_commit": "2364237a65007e63f720b7f5874f83e06908e30c",
+    "git_dirty": false,
+    "config_sha256": "6ff9e6c29f7bf002f50861fb81e699d967ff33db505b2a75e30b404dd37f682a",
     "python": "3.12.6",
     "torch": "2.10.0",
     "transformers": "4.57.1",
     "machine": "Darwin arm64 arm",
     "device": "cpu",
-    "utc": "2026-10-06T17:12:31+00:00"
+    "utc": "2026-10-08T11:24:40+00:00"
   },
   "conditions": {
     "simple": {

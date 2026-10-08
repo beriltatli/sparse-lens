@@ -58,4 +58,5 @@ baselines:
     file: wikitext-2-raw-v1/test-00000-of-00001.parquet
     n_seq: 64
     seq_len: 128
-    batch_size: 16
+    # 8 x 128 x 50257 fp32 logits = 206 MB per batch; 16 doubled that on an 8 GB machine
+    batch_size: 8

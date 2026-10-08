@@ -1,0 +1,622 @@
+{
+  "env": {
+    "git_commit": "2364237a65007e63f720b7f5874f83e06908e30c",
+    "git_dirty": false,
+    "config_sha256": "6ff9e6c29f7bf002f50861fb81e699d967ff33db505b2a75e30b404dd37f682a",
+    "python": "3.12.6",
+    "torch": "2.10.0",
+    "transformers": "4.57.1",
+    "machine": "Darwin arm64 arm",
+    "device": "mps",
+    "utc": "2026-10-08T12:04:37+00:00"
+  },
+  "verb_pairs": [
+    [
+      "is",
+      "are"
+    ],
+    [
+      "was",
+      "were"
+    ],
+    [
+      "has",
+      "have"
+    ]
+  ],
+  "primary": "is/are",
+  "identity_patch_max_abs": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 0.0
+  },
+  "conditions": {
+    "simple": {
+      "is/are": {
+        "n": 800,
+        "accuracy": 0.9987499713897705,
+        "accuracy_ci95": [
+          0.9962499737739563,
+          1.0
+        ],
+        "logit_diff_mean": 4.724182605743408,
+        "logit_diff_ci95": [
+          4.654904842376709,
+          4.791617393493652
+        ],
+        "logit_diff_median": 4.766593933105469
+      },
+      "was/were": {
+        "n": 800,
+        "accuracy": 0.9987499713897705,
+        "accuracy_ci95": [
+          0.9962499737739563,
+          1.0
+        ],
+        "logit_diff_mean": 4.467175483703613,
+        "logit_diff_ci95": [
+          4.398889541625977,
+          4.532779693603516
+        ],
+        "logit_diff_median": 4.4752655029296875
+      },
+      "has/have": {
+        "n": 800,
+        "accuracy": 0.9987499713897705,
+        "accuracy_ci95": [
+          0.9962499737739563,
+          1.0
+        ],
+        "logit_diff_mean": 4.1966352462768555,
+        "logit_diff_ci95": [
+          4.133479118347168,
+          4.258092880249023
+        ],
+        "logit_diff_median": 4.2407073974609375
+      },
+      "is/are:singular_subject": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 5.34523868560791,
+        "logit_diff_ci95": [
+          5.273833274841309,
+          5.4164581298828125
+        ],
+        "logit_diff_median": 5.393119812011719
+      },
+      "is/are:plural_subject": {
+        "n": 400,
+        "accuracy": 0.9975000023841858,
+        "accuracy_ci95": [
+          0.9925000071525574,
+          1.0
+        ],
+        "logit_diff_mean": 4.1031270027160645,
+        "logit_diff_ci95": [
+          4.023806571960449,
+          4.177268981933594
+        ],
+        "logit_diff_median": 4.1967926025390625
+      }
+    },
+    "pp_matched": {
+      "is/are": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.496256113052368,
+        "logit_diff_ci95": [
+          3.3867902755737305,
+          3.6033716201782227
+        ],
+        "logit_diff_median": 3.5590286254882812
+      },
+      "was/were": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.3511505126953125,
+        "logit_diff_ci95": [
+          3.2479441165924072,
+          3.4518256187438965
+        ],
+        "logit_diff_median": 3.2820205688476562
+      },
+      "has/have": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.1393420696258545,
+        "logit_diff_ci95": [
+          3.035111904144287,
+          3.237459659576416
+        ],
+        "logit_diff_median": 3.1408615112304688
+      },
+      "is/are:singular_subject": {
+        "n": 206,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 4.201659202575684,
+        "logit_diff_ci95": [
+          4.077073097229004,
+          4.327930927276611
+        ],
+        "logit_diff_median": 4.2936248779296875
+      },
+      "is/are:plural_subject": {
+        "n": 194,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 2.7472193241119385,
+        "logit_diff_ci95": [
+          2.6170661449432373,
+          2.861172676086426
+        ],
+        "logit_diff_median": 2.756805419921875
+      }
+    },
+    "pp_attractor": {
+      "is/are": {
+        "n": 400,
+        "accuracy": 0.9975000023841858,
+        "accuracy_ci95": [
+          0.9925000071525574,
+          1.0
+        ],
+        "logit_diff_mean": 2.6176345348358154,
+        "logit_diff_ci95": [
+          2.5309646129608154,
+          2.697617530822754
+        ],
+        "logit_diff_median": 2.6703643798828125
+      },
+      "was/were": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 2.413846492767334,
+        "logit_diff_ci95": [
+          2.3289670944213867,
+          2.4986777305603027
+        ],
+        "logit_diff_median": 2.5371170043945312
+      },
+      "has/have": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 2.500847101211548,
+        "logit_diff_ci95": [
+          2.4249939918518066,
+          2.574294328689575
+        ],
+        "logit_diff_median": 2.5277557373046875
+      },
+      "is/are:singular_subject": {
+        "n": 194,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 2.348625659942627,
+        "logit_diff_ci95": [
+          2.2343759536743164,
+          2.467550754547119
+        ],
+        "logit_diff_median": 2.3078460693359375
+      },
+      "is/are:plural_subject": {
+        "n": 206,
+        "accuracy": 0.9951456189155579,
+        "accuracy_ci95": [
+          0.9854369163513184,
+          1.0
+        ],
+        "logit_diff_mean": 2.8709731101989746,
+        "logit_diff_ci95": [
+          2.748112678527832,
+          2.9860875606536865
+        ],
+        "logit_diff_median": 2.9900436401367188
+      }
+    },
+    "pp2_matched": {
+      "is/are": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.3290698528289795,
+        "logit_diff_ci95": [
+          3.2310338020324707,
+          3.430363178253174
+        ],
+        "logit_diff_median": 3.2811355590820312
+      },
+      "was/were": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.186769962310791,
+        "logit_diff_ci95": [
+          3.095322847366333,
+          3.2858076095581055
+        ],
+        "logit_diff_median": 3.0913925170898438
+      },
+      "has/have": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 2.985377311706543,
+        "logit_diff_ci95": [
+          2.8987278938293457,
+          3.082083225250244
+        ],
+        "logit_diff_median": 2.9826812744140625
+      },
+      "is/are:singular_subject": {
+        "n": 190,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.7741239070892334,
+        "logit_diff_ci95": [
+          3.628255605697632,
+          3.9137091636657715
+        ],
+        "logit_diff_median": 3.8511810302734375
+      },
+      "is/are:plural_subject": {
+        "n": 210,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 2.9264018535614014,
+        "logit_diff_ci95": [
+          2.8180925846099854,
+          3.035714864730835
+        ],
+        "logit_diff_median": 2.9664077758789062
+      }
+    },
+    "pp2_attractor": {
+      "is/are": {
+        "n": 400,
+        "accuracy": 0.9800000190734863,
+        "accuracy_ci95": [
+          0.9649999737739563,
+          0.9925000071525574
+        ],
+        "logit_diff_mean": 2.0879392623901367,
+        "logit_diff_ci95": [
+          1.9999703168869019,
+          2.181710958480835
+        ],
+        "logit_diff_median": 2.057861328125
+      },
+      "was/were": {
+        "n": 400,
+        "accuracy": 0.9725000262260437,
+        "accuracy_ci95": [
+          0.9549999833106995,
+          0.987500011920929
+        ],
+        "logit_diff_mean": 1.8824148178100586,
+        "logit_diff_ci95": [
+          1.7926000356674194,
+          1.979625940322876
+        ],
+        "logit_diff_median": 1.8733139038085938
+      },
+      "has/have": {
+        "n": 400,
+        "accuracy": 0.9900000095367432,
+        "accuracy_ci95": [
+          0.9800000190734863,
+          0.9975000023841858
+        ],
+        "logit_diff_mean": 2.0178370475769043,
+        "logit_diff_ci95": [
+          1.9367479085922241,
+          2.0988850593566895
+        ],
+        "logit_diff_median": 1.9822235107421875
+      },
+      "is/are:singular_subject": {
+        "n": 210,
+        "accuracy": 0.9857142567634583,
+        "accuracy_ci95": [
+          0.9666666388511658,
+          1.0
+        ],
+        "logit_diff_mean": 1.767438292503357,
+        "logit_diff_ci95": [
+          1.6613329648971558,
+          1.8754624128341675
+        ],
+        "logit_diff_median": 1.7171096801757812
+      },
+      "is/are:plural_subject": {
+        "n": 190,
+        "accuracy": 0.9736841917037964,
+        "accuracy_ci95": [
+          0.9473684430122375,
+          0.9947368502616882
+        ],
+        "logit_diff_mean": 2.4421768188476562,
+        "logit_diff_ci95": [
+          2.299781322479248,
+          2.57369065284729
+        ],
+        "logit_diff_median": 2.6039810180664062
+      }
+    },
+    "rc_matched": {
+      "is/are": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.678922653198242,
+        "logit_diff_ci95": [
+          3.5721497535705566,
+          3.7731406688690186
+        ],
+        "logit_diff_median": 3.9040451049804688
+      },
+      "was/were": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.1411144733428955,
+        "logit_diff_ci95": [
+          3.057138442993164,
+          3.2172043323516846
+        ],
+        "logit_diff_median": 3.20684814453125
+      },
+      "has/have": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.5426290035247803,
+        "logit_diff_ci95": [
+          3.4454128742218018,
+          3.633296012878418
+        ],
+        "logit_diff_median": 3.676422119140625
+      },
+      "is/are:singular_subject": {
+        "n": 216,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 4.2319416999816895,
+        "logit_diff_ci95": [
+          4.144439697265625,
+          4.323178768157959
+        ],
+        "logit_diff_median": 4.2531280517578125
+      },
+      "is/are:plural_subject": {
+        "n": 184,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.02972674369812,
+        "logit_diff_ci95": [
+          2.881305694580078,
+          3.182871103286743
+        ],
+        "logit_diff_median": 3.0211181640625
+      }
+    },
+    "rc_attractor": {
+      "is/are": {
+        "n": 400,
+        "accuracy": 0.987500011920929,
+        "accuracy_ci95": [
+          0.9750000238418579,
+          0.9975000023841858
+        ],
+        "logit_diff_mean": 2.7638790607452393,
+        "logit_diff_ci95": [
+          2.6606829166412354,
+          2.858797788619995
+        ],
+        "logit_diff_median": 2.946502685546875
+      },
+      "was/were": {
+        "n": 400,
+        "accuracy": 0.9775000214576721,
+        "accuracy_ci95": [
+          0.9624999761581421,
+          0.9900000095367432
+        ],
+        "logit_diff_mean": 2.327502489089966,
+        "logit_diff_ci95": [
+          2.2382776737213135,
+          2.4173715114593506
+        ],
+        "logit_diff_median": 2.435089111328125
+      },
+      "has/have": {
+        "n": 400,
+        "accuracy": 0.9900000095367432,
+        "accuracy_ci95": [
+          0.9800000190734863,
+          0.9975000023841858
+        ],
+        "logit_diff_mean": 2.5920488834381104,
+        "logit_diff_ci95": [
+          2.4980223178863525,
+          2.6821327209472656
+        ],
+        "logit_diff_median": 2.7232589721679688
+      },
+      "is/are:singular_subject": {
+        "n": 184,
+        "accuracy": 0.989130437374115,
+        "accuracy_ci95": [
+          0.9728260636329651,
+          1.0
+        ],
+        "logit_diff_mean": 2.863377809524536,
+        "logit_diff_ci95": [
+          2.7194783687591553,
+          3.0023820400238037
+        ],
+        "logit_diff_median": 3.005462646484375
+      },
+      "is/are:plural_subject": {
+        "n": 216,
+        "accuracy": 0.9861111044883728,
+        "accuracy_ci95": [
+          0.9675925970077515,
+          1.0
+        ],
+        "logit_diff_mean": 2.6791210174560547,
+        "logit_diff_ci95": [
+          2.5392775535583496,
+          2.81830096244812
+        ],
+        "logit_diff_median": 2.8191070556640625
+      }
+    },
+    "long": {
+      "is/are": {
+        "n": 800,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 4.699472427368164,
+        "logit_diff_ci95": [
+          4.637878894805908,
+          4.761011123657227
+        ],
+        "logit_diff_median": 4.720123291015625
+      },
+      "was/were": {
+        "n": 800,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 3.986262798309326,
+        "logit_diff_ci95": [
+          3.923347234725952,
+          4.048851013183594
+        ],
+        "logit_diff_median": 3.9171295166015625
+      },
+      "has/have": {
+        "n": 800,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 4.397524833679199,
+        "logit_diff_ci95": [
+          4.340734004974365,
+          4.452734470367432
+        ],
+        "logit_diff_median": 4.456886291503906
+      },
+      "is/are:singular_subject": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 5.105655670166016,
+        "logit_diff_ci95": [
+          5.021258354187012,
+          5.187703609466553
+        ],
+        "logit_diff_median": 5.156532287597656
+      },
+      "is/are:plural_subject": {
+        "n": 400,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "logit_diff_mean": 4.293288707733154,
+        "logit_diff_ci95": [
+          4.220981597900391,
+          4.36462926864624
+        ],
+        "logit_diff_median": 4.390724182128906
+      }
+    }
+  },
+  "excluded": {}
+}

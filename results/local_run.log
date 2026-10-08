@@ -1,0 +1,38 @@
+condition          n   pl  sel eval  len dist     J  example
+simple           800  400  420  380    4    0  1.00  The black farmer ___
+pp_matched       400  194  184  216    7    3  1.00  The main window to the building ___
+pp_attractor     400  206  184  216    7    3  1.00  The main windows to the building ___
+pp2_matched      400  210  198  202   10    6  1.00  The second picture in the kitchen in the museum ___
+pp2_attractor    400  190  198  202   10    6  1.00  The second pictures in the kitchen in the museum ___
+rc_matched       400  184  192  208    8    4  1.00  The green author that the critic brings ___
+rc_attractor     400  216  192  208    8    4  1.00  The green authors that the critic brings ___
+long             800  400  370  430   10    6  1.00  The black letter, certainly and rather presumably, ___
+dropped (not single-token): {'pp_nouns': ['drawer/drawers'], 'rc_verbs': ['admire/admires']}
+pairs: 2000, all token-minimal at position 3; selection split disjoint by subject
+identity patch: max |dlogit| over 13 sites = 0 (tol 0.0001)
+
+condition          acc          95% CI  mean LD  median  acc sg  acc pl was/were has/have
+simple           0.999 [0.996,1.000]     4.72    4.77   1.000   0.998    0.999    0.999
+pp_matched       1.000 [1.000,1.000]     3.50    3.56   1.000   1.000    1.000    1.000
+pp_attractor     0.998 [0.993,1.000]     2.62    2.67   1.000   0.995    1.000    1.000
+pp2_matched      1.000 [1.000,1.000]     3.33    3.28   1.000   1.000    1.000    1.000
+pp2_attractor    0.980 [0.965,0.993]     2.09    2.06   0.986   0.974    0.973    0.990
+rc_matched       1.000 [1.000,1.000]     3.68    3.90   1.000   1.000    1.000    1.000
+rc_attractor     0.988 [0.975,0.998]     2.76    2.95   0.989   0.986    0.978    0.990
+long             1.000 [1.000,1.000]     4.70    4.72   1.000   1.000    1.000    1.000
+excluded: none
+
+layer sweep, normalized interchange effect (is/are); rows = resid_pre site, S = subject position 3, F = final position
+site      simple  pp_matched pp_attracto pp2_matched pp2_attract  rc_matched rc_attracto        long
+   0  1.00/ 1.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00
+   1  1.00/ 1.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00  1.00/ 0.00
+   2  1.00/ 1.00  0.99/ 0.00  0.99/-0.00  0.99/ 0.00  0.99/ 0.00  0.99/ 0.00  0.99/ 0.00  1.00/ 0.00
+   3  1.00/ 1.00  0.94/ 0.01  0.90/-0.00  0.93/ 0.00  0.92/ 0.00  0.93/ 0.00  0.94/ 0.01  0.97/ 0.00
+   4  1.00/ 1.00  0.77/ 0.02  0.65/-0.00  0.74/ 0.01  0.71/ 0.01  0.72/ 0.01  0.75/ 0.02  0.83/ 0.00
+   5  1.00/ 1.00  0.53/ 0.04  0.40/ 0.01  0.52/ 0.02  0.46/ 0.01  0.49/ 0.02  0.51/ 0.03  0.64/ 0.02
+   6  1.00/ 1.00  0.48/ 0.09  0.36/ 0.04  0.47/ 0.05  0.41/ 0.03  0.45/ 0.06  0.48/ 0.08  0.61/ 0.09
+   7  1.00/ 1.00  0.46/ 0.20  0.34/ 0.12  0.45/ 0.09  0.39/ 0.07  0.43/ 0.09  0.45/ 0.12  0.52/ 0.27
+   8  1.00/ 1.00  0.40/ 0.54  0.30/ 0.42  0.40/ 0.39  0.34/ 0.33  0.34/ 0.36  0.35/ 0.38  0.41/ 0.51
+   9  1.00/ 1.00  0.26/ 0.75  0.20/ 0.67  0.26/ 0.65  0.23/ 0.60  0.24/ 0.65  0.24/ 0.67  0.29/ 0.66
+  10  1.00/ 1.00  0.25/ 0.77  0.19/ 0.70  0.25/ 0.67  0.22/ 0.62  0.22/ 0.67  0.23/ 0.69  0.26/ 0.70
+  11  1.00/ 1.00  0.04/ 0.96  0.04/ 0.96  0.03/ 0.95  0.03/ 0.94  0.03/ 0.93  0.04/ 0.94  0.03/ 0.96
