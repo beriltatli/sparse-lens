@@ -51,7 +51,8 @@ baselines:
   probe_l2: 1.0e-3
   probe_steps: 200
   n_random: 10
-  batch_size: 200
+  # MPS holds every intermediate of a forward until it completes: 200 ten-token sentences need ~2 GB
+  batch_size: 50
   general_text:
     dataset: Salesforce/wikitext
     revision: b08601e04326c79dfdd32d625aee71d232d685c3

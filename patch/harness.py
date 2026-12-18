@@ -58,7 +58,7 @@ def capture(model: PreTrainedModel, tokens: Tensor, sites: Sequence[int]) -> dic
     for h in hooks:
         h.__enter__()
     try:
-        model(tokens)
+        model.transformer(tokens)  # not model(...): no site needs the unembedding, the largest tensor
     finally:
         for h in reversed(hooks):
             h.__exit__(None, None, None)

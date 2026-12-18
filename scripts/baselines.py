@@ -6,6 +6,7 @@ from baselines.random_dirs import random_directions
 from behave.agreement import verb_ids
 from causal.direction_effects import Direction, direction_effects
 from collect.positions import POSITIONS, sentence_acts
+from collect.stream import site_acts
 from config import load_config
 from data.minimality import assert_disjoint_splits, assert_minimal
 from data.templates import CONDITIONS, generate_pairs
@@ -13,7 +14,7 @@ from device import pick_device
 from evaluate.general_loss import load_general_text, mean_ce, text_tokens
 from evaluate.provenance import write_result
 from patch.directional import set_projection, unit
-from patch.harness import capture, load_model, n_sites
+from patch.harness import load_model, n_sites
 
 ATTRACTOR = ("pp_attractor", "pp2_attractor", "rc_attractor")
 
@@ -49,8 +50,7 @@ def main() -> None:
         # pushed the 8 GB laptop into swap. Position 0 (<|endoftext|>) is GPT-2's attention sink,
         # with a norm hundreds of times the others; it is excluded from PC1, from the
         # general-text means, and from the ablation itself.
-        a = capture(model, gen.to(device), [site])[site]
-        return a[:, 1:].reshape(-1, a.shape[-1]).float().cpu()
+        return torch.cat([site_acts(model, x.to(device), site).cpu() for x in gen.split(g["batch_size"])])
 
     rand = random_directions(b["n_random"], a_sel.shape[-1], cfg["seed"] + 7)
     print(f"select sentences {len(y_sel)}, eval sentences {len(y_ev)}, general-text tokens "
