@@ -1,5 +1,6 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Protocol
 
 import torch
 from torch import Tensor
@@ -8,7 +9,7 @@ from transformers import PreTrainedModel
 from behave.agreement import family_tokens
 from data.templates import FAMILIES, SUBJECT_POS, MinimalPair
 from patch.directional import projection_from, set_projection
-from patch.harness import capture, last_logits
+from patch.harness import Patch, capture, last_logits
 
 
 @dataclass
@@ -16,6 +17,22 @@ class Direction:
     name: str
     u: Tensor          # unit vector, activation space
     mu: float          # select-split mean of x.u at this site and position: the ablation value
+
+    def ablate(self, positions: Sequence[int] | slice) -> Patch:
+        return set_projection(self.u, self.mu, positions)
+
+    def patch_from(self, src_acts: Tensor, positions: Sequence[int] | slice) -> Patch:
+        return projection_from(self.u, src_acts, positions)
+
+
+class Intervention(Protocol):
+    # What the effect table needs: a necessity edit (ablate to a typical value) and a sufficiency
+    # edit (take the partner's value). Directions and SAE latent sets go through the same loop.
+    name: str
+
+    def ablate(self, positions: Sequence[int] | slice) -> Patch: ...
+
+    def patch_from(self, src_acts: Tensor, positions: Sequence[int] | slice) -> Patch: ...
 
 
 def position_index(family_length: int, position: str) -> int:
@@ -32,7 +49,7 @@ def family_effects(
     target_plural: bool,
     site: int,
     pos: int,
-    directions: Sequence[Direction],
+    directions: Sequence[Intervention],
     sg_id: int,
     pl_id: int,
 ) -> dict[str, Tensor]:
@@ -46,8 +63,8 @@ def family_effects(
     out = {"clean": ld(last_logits(model, tgt))}
     src_acts = capture(model, src, [site])[site]
     for d in directions:
-        out[f"{d.name}:ablate"] = ld(last_logits(model, tgt, site, set_projection(d.u, d.mu, [pos])))
-        out[f"{d.name}:patch"] = ld(last_logits(model, tgt, site, projection_from(d.u, src_acts, [pos])))
+        out[f"{d.name}:ablate"] = ld(last_logits(model, tgt, site, d.ablate([pos])))
+        out[f"{d.name}:patch"] = ld(last_logits(model, tgt, site, d.patch_from(src_acts, [pos])))
     return out
 
 
@@ -57,7 +74,7 @@ def direction_effects(
     pairs: Sequence[MinimalPair],
     site: int,
     position: str,
-    directions: Sequence[Direction],
+    directions: Sequence[Intervention],
     sg_id: int,
     pl_id: int,
     batch_size: int,
