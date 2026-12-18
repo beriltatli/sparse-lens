@@ -51,6 +51,10 @@ def train_sae(
         sae.project_decoder_grad()
         opt.step()
         sae.normalize_decoder()
+        if x.device.type == "mps":
+            # MPS queues work asynchronously and frees nothing until it has run; without a sync the
+            # queued steps alone overran a 2 GB cap.
+            torch.mps.synchronize()
 
         with torch.no_grad():
             fired = (acts > 0).any(dim=0)

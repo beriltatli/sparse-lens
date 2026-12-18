@@ -46,6 +46,8 @@ def site_acts(model: PreTrainedModel, tokens: Tensor, site: int) -> Tensor:
 
     with patched(model, site, grab):
         model.transformer(tokens)  # not model(...): the unembedding is most of the memory
+    if tokens.device.type == "mps":
+        torch.mps.synchronize()  # release this forward's intermediates before the next is queued
     a = store[0]
     return a[:, 1:].reshape(-1, a.shape[-1]).float()
 

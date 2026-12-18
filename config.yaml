@@ -61,3 +61,26 @@ baselines:
     seq_len: 128
     # 2 x 128 x 50257 fp32 logits = 51 MB per batch, and the loss holds a second copy
     batch_size: 2
+
+sae:
+  # Fixed from results/layer_sweep.json before any baseline or SAE result was seen: 4 is the last
+  # site where the subject position carries >= 0.6 of the interchange effect in every condition,
+  # 9 the first where the final position does (`simple` excluded: its two positions coincide).
+  sites: [4, 9]
+  dict_size: 6144        # 8x d_model
+  k: 32
+  lr: 4.0e-4
+  batch_size: 2048
+  steps: 5000            # 10.2M tokens
+  buffer_tokens: 65536   # fp16 on CPU, 100 MB
+  dead_window_tokens: 1000000
+  train_text:
+    dataset: Salesforce/wikitext
+    revision: b08601e04326c79dfdd32d625aee71d232d685c3
+    file: wikitext-103-raw-v1/train-00000-of-00002.parquet
+    seq_len: 128
+    batch_seqs: 4
+  # Latent-set sizes tested; all are reported. The null draws active latents outside the top 32.
+  n_latents: [1, 2, 4, 8, 16, 32]
+  random_at: [8, 32]
+  n_random_sets: 10
