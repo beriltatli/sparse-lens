@@ -6,7 +6,30 @@ direction and a linear probe, on the same sentences, with the same interventions
 
 ## Results
 
-<!-- RESULTS -->
+Numbers are means over the seven conditions where subject and final token differ (`simple` is
+excluded) unless stated otherwise. Probe, DoM and SAE effects are measured on held-out subject nouns;
+behaviour and the layer sweep fit nothing and use all sentences.
+
+**GPT-2 small does the task.** is/are accuracy is 0.98 to 1.00 in all eight conditions, including
+those with an opposite-number noun between subject and verb.
+
+**The number signal moves from the subject to the final token.** Swapping the subject's residual
+carries most of the effect up to site 4; the final token carries most of it from site 9.
+
+![layer sweep](figures/layer_sweep.png)
+
+**Decodable is not the same as used.** At the final token before block 7, the probe reads the
+subject's number with 95.6% accuracy, but patching along its direction flips 1.9% of sentences
+(random directions: 0.7%). Two blocks later, at 99.3% accuracy, it flips 59%. At the subject token the
+probe stays at 100% at every site, while its flip rate falls from 96% at site 2 to under 1% at site 11.
+
+![decode vs cause](figures/decode_vs_cause.png)
+
+**SAE latents.** <!-- SAE -->
+
+**The SAE code recovers known features.** On synthetic data with 256 features in 64 dimensions, the
+top-k SAE finds 256/256. The L1 SAE finds 76 at coefficient 0.03 and 256 at 0.1, 0.3 and 1.0, though at
+1.0 it leaves 52% of the variance unexplained. PCA and random dictionaries find none.
 
 ## Method
 

@@ -36,8 +36,12 @@ def layer_sweep() -> None:
     save(fig, "layer_sweep")
 
 
+# In `simple` the subject is the final token, so it cannot separate the two positions.
+SEPARATED = [c for c in CONDITIONS if c != "simple"]
+
+
 def mean_over(effects: dict, name: str, key: str) -> float:
-    return sum(effects[c][name][key] for c in CONDITIONS) / len(CONDITIONS)
+    return sum(effects[c][name][key] for c in SEPARATED) / len(SEPARATED)
 
 
 def decode_vs_cause() -> None:
@@ -45,7 +49,7 @@ def decode_vs_cause() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
     for ax, pos in zip(axes, d["positions"]):
         rows = [d["per_site"][str(s)][pos] for s in d["sites"]]
-        ax.plot(d["sites"], [r["probe_accuracy_eval_all"] for r in rows], color=GREY, lw=2, label="probe accuracy")
+        ax.plot(d["sites"], [sum(r["probe_accuracy_eval"][c] for c in SEPARATED) / len(SEPARATED) for r in rows], color=GREY, lw=2, label="probe accuracy")
         ax.plot(d["sites"], [mean_over(r["effects"], "dom", "flip_rate") for r in rows], color=BLUE, lw=2, label="DoM flip rate")
         ax.plot(d["sites"], [mean_over(r["effects"], "probe", "flip_rate") for r in rows], color=ORANGE, lw=2, label="probe flip rate")
         ax.plot(d["sites"], [max(mean_over(r["effects"], f"rand{i}", "flip_rate") for i in range(d["n_random"])) for r in rows],

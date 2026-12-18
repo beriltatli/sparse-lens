@@ -33,6 +33,14 @@ def encode_cpu(sae: ScaledSAE, x: torch.Tensor, device: str) -> torch.Tensor:
     return torch.cat([sae.encode(c.to(device)).cpu() for c in x.split(1024)])
 
 
+def free_mps() -> None:
+    # Cached blocks of many different batch shapes fragment the pool until the memory cap is hit.
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
+        print(f"[mps] live {torch.mps.current_allocated_memory() / 1e9:.2f} GB, "
+              f"held {torch.mps.driver_allocated_memory() / 1e9:.2f} GB", flush=True)
+
+
 def main() -> None:
     cfg = load_config()
     s, b, g = cfg["sae"], cfg["baselines"], cfg["baselines"]["general_text"]
@@ -101,10 +109,12 @@ def main() -> None:
                 interventions += [LatentSet(f"top{m}_ns", sae, order_ns[:m], ln.mean(0)[order_ns[:m]]) for m in s["n_latents"]]
             effects = direction_effects(model, evals, site, position, interventions, sg_id, pl_id, b["batch_size"], device)
             u = unit(dom)
+            free_mps()
             d_ce = {"dom": ce_increase(site, set_projection(u, (gen_x @ u).mean().item(), every))}
             for m in s["n_latents"]:
                 idx = order[:m]
                 d_ce[f"top{m}"] = ce_increase(site, LatentSet("g", sae, idx, gen_lat_mean[idx]).ablate(every))
+            free_mps()
             out[site][position] = {
                 "dom_share_total": score.sum().item(),
                 "top_latents": [{"latent": j, "dom_share": score[j].item(),
@@ -130,9 +140,10 @@ def main() -> None:
                 d = [mean(f"rand{m}_{i}", "drop", CONDITIONS) for i in range(s["n_random_sets"])]
                 print(f"random x{m:<6d} max flip {max(f):.3f}, mean drop {sum(d) / len(d):.3f}, max |drop| {max(map(abs, d)):.3f}")
         del gen_x
+        # After every site, so a crash at the next one does not lose this one.
+        write_result("sae_effects", {"config": s, "clean_ce": clean_ce, "split": {"fit": "select", "eval": "eval"},
+                                     "per_site": out}, device=device)
     print("flip/drop are unweighted means over the eight conditions; 'att' over the three attractor conditions")
-    write_result("sae_effects", {"config": s, "clean_ce": clean_ce, "split": {"fit": "select", "eval": "eval"},
-                                 "per_site": out}, device=device)
 
 
 if __name__ == "__main__":
