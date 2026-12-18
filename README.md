@@ -47,7 +47,7 @@ ceiling, so part of the number signal sits in the SAE's reconstruction error.
 - *2391, the subject's number.* Fires on 69-100% of plural-subject sentences and at most 2% of
   singular ones, whatever the nearest noun is.
 - *4366, "this token is a plural noun".* In "The old key to the cabinets" it fires on the attractor,
-  although the subject is singular. It is silent when the last token is not a noun.
+  although the subject is singular. It fires on at most 5% of sentences whose last token is not a noun.
 
 Ablating latent 2391 removes 52% of the logit difference on attractor sentences. Ablating DoM raises it
 by 19%, because DoM also removes the misleading attractor signal. The text loss is +0.006 nats for
