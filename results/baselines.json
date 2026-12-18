@@ -1,6 +1,6 @@
 {
   "env": {
-    "git_commit": "2e2d1546cf9aff3afe22209976926c4533fceeb2",
+    "git_commit": "fda94976ae8db9ec27869581a9c7ad314ec90baf",
     "git_dirty": false,
     "config_sha256": "ddcf75503abaac899973d5673dad4d967dd3848c503e8ea520feacebd763aa9d",
     "python": "3.12.6",
