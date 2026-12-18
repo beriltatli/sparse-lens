@@ -1,0 +1,822 @@
+{
+  "env": {
+    "git_commit": "6cd88bd24c0341c93e991d4031f34c37b99531f6",
+    "git_dirty": false,
+    "config_sha256": "a00e8b4342f2399aa6456bd99fec451d486b176b29f836877e9723dc9a5750a3",
+    "python": "3.12.6",
+    "torch": "2.10.0",
+    "transformers": "4.57.1",
+    "machine": "Darwin arm64 arm",
+    "device": "mps",
+    "utc": "2026-12-18T15:45:02+00:00"
+  },
+  "latents": {
+    "4": [
+      3220,
+      4018
+    ],
+    "9": [
+      2391,
+      4366
+    ]
+  },
+  "split": "eval",
+  "per_site": {
+    "4": {
+      "subject": {
+        "3220": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 190,
+              "fires": 1.0,
+              "mean": 5.74185848236084
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 5.688596725463867
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 107,
+              "fires": 1.0,
+              "mean": 5.670178413391113
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 5.728580474853516
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 93,
+              "fires": 1.0,
+              "mean": 5.74997091293335
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 83,
+              "fires": 1.0,
+              "mean": 5.610671520233154
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 125,
+              "fires": 1.0,
+              "mean": 5.614511489868164
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 215,
+              "fires": 1.0,
+              "mean": 5.711130142211914
+            }
+          }
+        },
+        "4018": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.09473684430122375,
+              "mean": 0.10596983134746552
+            },
+            "plural": {
+              "n": 190,
+              "fires": 0.3684210479259491,
+              "mean": 1.7997955083847046
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.05607476457953453,
+              "mean": 0.060297414660453796
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.38532111048698425,
+              "mean": 1.8771686553955078
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0458715595304966,
+              "mean": 0.04680080711841583
+            },
+            "plural": {
+              "n": 107,
+              "fires": 0.4112149477005005,
+              "mean": 2.0007164478302
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.06451612710952759,
+              "mean": 0.07667744159698486
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.3211009204387665,
+              "mean": 1.4414228200912476
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.027522936463356018,
+              "mean": 0.027951804921030998
+            },
+            "plural": {
+              "n": 93,
+              "fires": 0.47311827540397644,
+              "mean": 2.393232822418213
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.04800000041723251,
+              "mean": 0.0509762205183506
+            },
+            "plural": {
+              "n": 83,
+              "fires": 0.4939759075641632,
+              "mean": 2.4752373695373535
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.09638553857803345,
+              "mean": 0.09083247184753418
+            },
+            "plural": {
+              "n": 125,
+              "fires": 0.3919999897480011,
+              "mean": 1.8625184297561646
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.07906977087259293,
+              "mean": 0.08612331748008728
+            },
+            "plural": {
+              "n": 215,
+              "fires": 0.40930232405662537,
+              "mean": 2.0620663166046143
+            }
+          }
+        }
+      },
+      "final": {
+        "3220": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 190,
+              "fires": 1.0,
+              "mean": 5.74185848236084
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 6.695910453796387
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 6.866629600524902
+            },
+            "plural": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 6.397661209106445
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 6.487378120422363
+            },
+            "plural": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 83,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          }
+        },
+        "4018": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.09473684430122375,
+              "mean": 0.10596983134746552
+            },
+            "plural": {
+              "n": 190,
+              "fires": 0.3684210479259491,
+              "mean": 1.7997955083847046
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.00917431153357029,
+              "mean": 0.005039183422923088
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.00917431153357029,
+              "mean": 0.004498583730310202
+            },
+            "plural": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.055045872926712036,
+              "mean": 0.03332481533288956
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.055045872926712036,
+              "mean": 0.03465607017278671
+            },
+            "plural": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 83,
+              "fires": 0.03614457696676254,
+              "mean": 0.023937352001667023
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.012048192322254181,
+              "mean": 0.007665965706110001
+            },
+            "plural": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "subject": {
+        "2391": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 190,
+              "fires": 0.9947368502616882,
+              "mean": 2.3739027976989746
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 2.3919873237609863
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 107,
+              "fires": 1.0,
+              "mean": 2.385435104370117
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.9908257126808167,
+              "mean": 2.364426612854004
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 93,
+              "fires": 1.0,
+              "mean": 2.32271671295166
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 83,
+              "fires": 1.0,
+              "mean": 2.363276720046997
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 125,
+              "fires": 1.0,
+              "mean": 2.2984278202056885
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 215,
+              "fires": 0.9860464930534363,
+              "mean": 2.3723719120025635
+            }
+          }
+        },
+        "4366": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 190,
+              "fires": 0.9947368502616882,
+              "mean": 4.967392921447754
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.9908257126808167,
+              "mean": 4.87228536605835
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 107,
+              "fires": 1.0,
+              "mean": 4.849205493927002
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 4.990907669067383
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 93,
+              "fires": 1.0,
+              "mean": 4.844508171081543
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 83,
+              "fires": 1.0,
+              "mean": 4.643793106079102
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 125,
+              "fires": 1.0,
+              "mean": 4.833966255187988
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 215,
+              "fires": 1.0,
+              "mean": 4.926630020141602
+            }
+          }
+        }
+      },
+      "final": {
+        "2391": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 190,
+              "fires": 0.9947368502616882,
+              "mean": 2.3739027976989746
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.009345794096589088,
+              "mean": 0.0067855543456971645
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.78899085521698,
+              "mean": 1.0325376987457275
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 107,
+              "fires": 1.0,
+              "mean": 2.294999122619629
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 0.6880733966827393,
+              "mean": 0.9931496381759644
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 93,
+              "fires": 0.9354838728904724,
+              "mean": 1.7400922775268555
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 83,
+              "fires": 1.0,
+              "mean": 2.101416826248169
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.024096384644508362,
+              "mean": 0.019464189186692238
+            },
+            "plural": {
+              "n": 125,
+              "fires": 0.7680000066757202,
+              "mean": 1.1159143447875977
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.004651162773370743,
+              "mean": 0.003934649284929037
+            },
+            "plural": {
+              "n": 215,
+              "fires": 0.9953488111495972,
+              "mean": 2.5266356468200684
+            }
+          }
+        },
+        "4366": {
+          "simple": {
+            "singular": {
+              "n": 190,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 190,
+              "fires": 0.9947368502616882,
+              "mean": 4.967392921447754
+            }
+          },
+          "pp_matched": {
+            "singular": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 5.455370903015137
+            }
+          },
+          "pp_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 5.587099075317383
+            },
+            "plural": {
+              "n": 107,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "pp2_matched": {
+            "singular": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 5.349501132965088
+            }
+          },
+          "pp2_attractor": {
+            "singular": {
+              "n": 109,
+              "fires": 1.0,
+              "mean": 5.548562049865723
+            },
+            "plural": {
+              "n": 93,
+              "fires": 0.0,
+              "mean": 0.0
+            }
+          },
+          "rc_matched": {
+            "singular": {
+              "n": 125,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 83,
+              "fires": 0.024096384644508362,
+              "mean": 0.022012285888195038
+            }
+          },
+          "rc_attractor": {
+            "singular": {
+              "n": 83,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 125,
+              "fires": 0.04800000041723251,
+              "mean": 0.0451737679541111
+            }
+          },
+          "long": {
+            "singular": {
+              "n": 215,
+              "fires": 0.0,
+              "mean": 0.0
+            },
+            "plural": {
+              "n": 215,
+              "fires": 0.0325581394135952,
+              "mean": 0.030920052900910378
+            }
+          }
+        }
+      }
+    }
+  }
+}
